@@ -5,7 +5,7 @@ bed lag met ernstige migraine. Zodra het een beetje ging ben ik dus toch maar aa
 
 Deze week gaan we met ons team een interactieve website ontwerpen en maken. We gaan ook werken in branches. Het doel is om een pleasurable website neer te zetten aan het einde van deze sprint.
 
-## Week 1
+## 1️⃣ | Week 1
 
 ### Taken
 
@@ -16,7 +16,7 @@ Deze week gaan we met ons team een interactieve website ontwerpen en maken. We g
 ### Checkpoints
 * 17-05 - 2.4.3 - Code/Design Review
 
-## Week 2
+## 2️⃣ | Week 2
 
 ### Checkpoints
 * 24-05 - 2.4.3 - Code/Design Review
@@ -24,7 +24,7 @@ Deze week gaan we met ons team een interactieve website ontwerpen en maken. We g
 ### Other
 * 24-05 - We <3 Web met Sanne van Spotify
 
-## Week 3
+## 3️⃣ | Week 3
 
 ### Checkpoints
 * 31-05 - 2.1.2 - Retrospect
