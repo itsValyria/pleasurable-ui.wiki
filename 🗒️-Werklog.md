@@ -47,13 +47,116 @@ Wij gaan werken op de repo van Koen. Ik heb zelf de repo ook geforked zodat ik e
 
 ![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/6b024dd3-60cb-4fee-86ce-935d3554c40b)
 
-# 📅 XX-05-2024 | Sitemap & UML-diagram
+# 📅 14-05-2024 | Sitemap & UML-diagram
 
-# 📅 XX-05-2024 | Wireframe, Wireflow, Breakdown
+Dit is de sitemap/UML diagram van ons huidig project!
 
-# 📅 XX-05-2024 | Code afspraken
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/4ac41e31-4597-41ff-acdb-0d701aae253c)
 
-# 📅 XX-05-2024 | Werken met branches
+# 📅 14-05-2024 | Wireflow
+
+Ook is er een Wireflow voor de like interactie, we willen eigenlijk nog een loading state toevoegen.
+
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/5a0e46e4-a1d5-4cee-8b84-a8aa0e3a28aa)
+
+# 📅 15-05-2024 | Werken met branches
+
+Vandaag kregen we uitleg over het werken met branches, wij hebben nu ook allemaal een eigen branch aangemaakt.
+
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/72808f81-44b8-4dc2-a8f5-c53e1aab47b4)
+
+# 📅 15-05-2024 | Code afspraken
+
+Ook hebben we wat algemene code afspraken gemaakt, zodat de code in de basis mooi en logisch blijft.
+
+### Goed gebruik van spaties en witte regels voor overzicht
+
+```css
+// Zoals het moet
+.main__index--overlay h2 {
+  margin: 0.2em 0;
+}
+
+.main__index--overlay p {
+  font-size: 1em;
+}
+
+// Zoals het niet moet
+.main__index--overlay h2{
+  margin: 0.2em 0;
+}
+.main__index--overlay p{
+  font-size: 1em;
+}
+```
+
+### Bij JavaScript code moet altijd een comment met uitleg
+
+```js
+// Zoals het moet
+// Laat het laad element zien als JavaScript het doet
+  loadingElements.forEach(function (loadingElement) {
+    loadingElement.style.display = "block";
+  });
+
+  // Haal het laad element weg wanneer de DOM content geladen is
+  loadingElements.forEach(function (loadingElement) {
+    loadingElement.style.display = "none";
+  });
+
+// Zoals het niet moet
+  loadingElements.forEach(function (loadingElement) {
+    loadingElement.style.display = "block";
+  });
+
+  loadingElements.forEach(function (loadingElement) {
+    loadingElement.style.display = "none";
+  });
+```
+
+### Code formatting door middel van 2 space indents
+
+```html
+// Zoals het moet
+      <nav class="navigation__pc">
+        <ul class="navigation__pc--list">
+          <li><a class="menu__item" href="#">Over ons</a></li>
+          <li><a class="menu__item" href="/overzicht">Overzicht</a></li>
+          <li><a class="menu__item" href="/faq">FAQ</a></li>
+          <li><a class="menu__item" href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+// Zoals het niet moet
+      <nav class="navigation__pc">
+      <ul class="navigation__pc--list">
+            <li><a class="menu__item" href="#">Over ons</a></li>
+            <li><a class="menu__item" href="/overzicht">Overzicht</a></li>
+            <li><a class="menu__item" href="/faq">FAQ</a></li>
+            <li><a class="menu__item" href="#">Contact</a></li>
+      </ul>
+      </nav>
+```
+
+### Class naming
+
+```css
+// Zoals het moet
+.block__element--modifier
+
+// Bijvoorbeeld
+.service__info
+.service__info--active
+// etc.
+
+// Zoals het niet moet
+.random-naam
+
+// Bijvoorbeeld
+.item
+.item-ding
+// etc.
+```
 
 # 📅 XX-05-2024 | Mobile First
 
