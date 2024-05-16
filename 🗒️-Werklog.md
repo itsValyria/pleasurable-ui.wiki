@@ -158,6 +158,12 @@ Ook hebben we wat algemene code afspraken gemaakt, zodat de code in de basis moo
 // etc.
 ```
 
+# 📅 XX-05-2024 | View Transitions
+
+# 📅 XX-05-2024 | Loading state like interaction
+
+# 📅 XX-05-2024 | Form validation
+
 # 📅 XX-05-2024 | Mobile First
 
 # 📅 XX-05-2024 | Progressive Enhancement
