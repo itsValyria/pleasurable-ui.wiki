@@ -160,6 +160,14 @@ Ook hebben we wat algemene code afspraken gemaakt, zodat de code in de basis moo
 
 # 📅 XX-05-2024 | View Transitions
 
+Vandaag heb ik view transition toegevoegd aan de website, zodat er een fijne fade in is. Dit heb ik gedaan door de volgende regel toe te voegen in de HTML.
+
+```html
+    <meta name="view-transition" content="same-origin" />
+```
+
+Echter heb ik nog voor lange tijd moeite gehad, want het werkte niet en ik kon maar niet uitvogelen waarom niet. Na ongeveer 1,5 uur ermee te struggelen heb ik het aan Koen gevraagd en die gaf aan dat ik een instelling in mijn Chrome moest veranderen, omdat het nog een beta functie was. Toen kon ik wat gerichter googlen en heb ik de goede instelling gevonden.
+
 # 📅 XX-05-2024 | Loading state like interaction
 
 # 📅 XX-05-2024 | Form validation
