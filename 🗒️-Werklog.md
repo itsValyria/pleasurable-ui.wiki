@@ -158,7 +158,7 @@ Ook hebben we wat algemene code afspraken gemaakt, zodat de code in de basis moo
 // etc.
 ```
 
-# 📅 XX-05-2024 | View Transitions
+# 📅 16-05-2024 | View Transitions
 
 Vandaag heb ik view transition toegevoegd aan de website, zodat er een fijne fade in is. Dit heb ik gedaan door de volgende regel toe te voegen in de HTML.
 
