@@ -1,18 +1,19 @@
 # 🧭 Navigation
 ## 📦 Inhoud
  
-> [🏠 Home]() <br>
-> [🗒️ Werklog]()
+> [🏠 Home](https://github.com/itsValyria/pleasurable-ui/wiki) <br>
+> [🗒️ Werklog](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%97%92%EF%B8%8F-Werklog)
  
 ## 🌱 Development Lifecycle
  
-> [🧐 Analyseren]() <br>
-> [✍🏻 Ontwerpen]() <br>
-> [🏗️ Bouwen]() <br>
-> [🔨 Integreren]() <br>
-> [🧪 Testen]()
+> [🧐 Analyseren](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%A7%90-Analyseren) <br>
+> [✍🏻 Ontwerpen](https://github.com/itsValyria/pleasurable-ui/wiki/%E2%9C%8D%F0%9F%8F%BB-Ontwerpen) <br>
+> [🏗️ Bouwen](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%8F%97%EF%B8%8F-Bouwen) <br>
+> [🔨 Integreren](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%94%A8-Integreren) <br>
+> [🧪 Testen](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%A7%AA-Testen)
  
 ## 📝 Reflectie & Review
  
-> [✨ Sprint Review]()
-> [❓ Leervragen]()
+> [🚀 Stand Ups](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%9A%80-Stand-Ups)
+> [✨ Sprint Review](https://github.com/itsValyria/pleasurable-ui/wiki/%E2%9C%A8-Sprint-Review) <br>
+> [❓ Leervragen](https://github.com/itsValyria/pleasurable-ui/wiki/%E2%9D%93-Leervragen)
