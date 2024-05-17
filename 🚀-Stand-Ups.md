@@ -12,19 +12,19 @@
 # 📅 17-05-2023 | Stand up 2
 
 ### Wat heb je gedaan?
-Koen:
-Ryan:
-Eef: Ik view transitions toegevoegd, en geprobeerd de loading state te doen op de like maar dit is (nog) niet gelukt.
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** Ik view transitions toegevoegd, en geprobeerd de loading state te doen op de like maar dit is (nog) niet gelukt.
 
 ### Wat ga je nog doen?
-Koen:
-Ryan:
-Eef: Verder met de loading state, en misschien daarna wat werken aan form validation of de contact/over ons pagina maken.
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** Verder met de loading state, en misschien daarna wat werken aan form validation of de contact/over ons pagina maken.
 
 ### Loop je ergens vast?
-Koen:
-Ryan:
-Eef: Ja, de loading state. Maar ik heb nog niet àlles geprobeerd, dus ik ga gewoon vrolijk door.
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** Ja, de loading state. Maar ik heb nog niet àlles geprobeerd, dus ik ga gewoon vrolijk door.
 
 # 📅 XX-05-2023 | Stand up X
 
