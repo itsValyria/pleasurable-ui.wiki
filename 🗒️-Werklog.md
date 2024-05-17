@@ -168,6 +168,53 @@ Vandaag heb ik view transition toegevoegd aan de website, zodat er een fijne fad
 
 Echter heb ik nog voor lange tijd moeite gehad, want het werkte niet en ik kon maar niet uitvogelen waarom niet. Na ongeveer 1,5 uur ermee te struggelen heb ik het aan Koen gevraagd en die gaf aan dat ik een instelling in mijn Chrome moest veranderen, omdat het nog een beta functie was. Toen kon ik wat gerichter googlen en heb ik de goede instelling gevonden.
 
+# 📅 17-05-2023 | Stand up 2
+
+### Wat heb je gedaan?
+**Koen:** Ik heb ook view transitions toegevoegd. <br>
+**Ryan:** Ik heb het formulier aangepast. <br>
+**Eef:** Ik view transitions toegevoegd, en geprobeerd de loading state te doen op de like maar dit is (nog) niet gelukt.
+
+### Wat ga je nog doen?
+**Koen:** Ik ga verder met de andere feature issues. <br>
+**Ryan:** Ik ga ook verder met de andere feature issues, en misschien nog wat verder op het formulier. <br>
+**Eef:** Verder met de loading state, en misschien daarna wat werken aan form validation of de contact/over ons pagina maken.
+
+### Loop je ergens vast?
+**Koen:** Ja met mezelf, maar niet met de code. <br>
+**Ryan:** Nog niet, maar dat zal vast nog komen. <br>
+**Eef:** Ja, de loading state. Maar ik heb nog niet àlles geprobeerd, dus ik ga gewoon vrolijk door.
+
+# 📅 17-05-2024 | Sprint Review eerste week
+
+### Wat willen jullie opleveren?
+Een complete website voor de Hallen, die alle pagina's heeft die op het UML diagram staan en die zo goed als helemaal werkt, voor zover dit haalbaar is.
+
+### Hoe ver zijn jullie?
+Pretty darn close, er missen nog 2 pagina's, deze staan voor komende week op de planning. Ryan en Koen werken verder aan de features die nog wat verbetering nodig hebben, zoals het formulier en de loading state.
+
+### Wat moet er nog gedaan worden?
+* De contct en over ons pagina moeten gemaakt worden
+* Een placeholder voor initiatief images die niet laden
+* Een loading state op de like interactie
+* Werkende radio buttons op het formulier
+* Algemene formulier verbteteringen
+
+### Hoe gaat de samenwerking?
+De samenwerking gaat goed, we overleggen vaak samen in de teamschat en helpen elkaar met vragen.
+
+### Wat kan er beter?
+We moeten het project board duidelijker verdelen en assignen. Ook gaan we hem beter invullen, want nog niet alles staat er in.
+
+# 📅 20-05-2024 | Bouwen contact us page
+
+Vandaag heb ik de contact pagina gebouwd, hierop is een formulier waar je contact op kunt nemen (dit werkt niet, is nergens aan verbonden.) Voor de styling heb ik dezelfde styling aangehouden als voor het service aanmeld formulier. Dit is het eindresultaat:
+
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/fc0c24b5-7f81-4108-9c8c-582975584d8c)
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/f01910d5-b04f-4c56-962b-c57d99a7bf38)
+
+# 📅 21-05-2024 | Bouwen over ons page
+
 # 📅 XX-05-2024 | Loading state like interaction
 
 # 📅 XX-05-2024 | Form validation
