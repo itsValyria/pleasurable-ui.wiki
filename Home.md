@@ -14,6 +14,6 @@
  
 ## 📝 Reflectie & Review
  
-> [🚀 Stand Ups](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%9A%80-Stand-Ups)
+> [🚀 Stand Ups](https://github.com/itsValyria/pleasurable-ui/wiki/%F0%9F%9A%80-Stand-Ups) <br>
 > [✨ Sprint Review](https://github.com/itsValyria/pleasurable-ui/wiki/%E2%9C%A8-Sprint-Review) <br>
 > [❓ Leervragen](https://github.com/itsValyria/pleasurable-ui/wiki/%E2%9D%93-Leervragen)
