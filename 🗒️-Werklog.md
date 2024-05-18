@@ -213,9 +213,61 @@ Vandaag heb ik de contact pagina gebouwd, hierop is een formulier waar je contac
 ![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/fc0c24b5-7f81-4108-9c8c-582975584d8c)
 ![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/f01910d5-b04f-4c56-962b-c57d99a7bf38)
 
-# 📅 21-05-2024 | Bouwen over ons page
+# 📅 21-05-2024 | Loading state like interaction
 
-# 📅 XX-05-2024 | Loading state like interaction
+Na veel gezeur en gekrik met de loading state, is het eindelijk gelukt om deze te realiseren. Tijdens dit proces vond ik ook een bug, die ik later nog moet fixen.
+
+De reden dat ik zo lang een probleem had met de loading state, kwam omdat er iets in server.js niet goed ging waardoor de fetch niet correct afrondde. Dit heb ik uiteindelijk op kunnen lossen, ik weet niet hoe het ontstaan is want het werkte voorheen wel. Ook vernaderde hij het hartje terug naar ```block```, terwijl dit ```flex``` moest zijn.
+
+Hier onder zie je de uiteindelijke code voor de loading state, die dus best mee valt. Het was alles eromheen wat niet mee werkte.
+
+```js
+// Laat spinner zien, en haal het hartje weg
+      heartIcon.style.display = "none";
+      spinner.style.display = "block";
+
+// ....
+
+          console.log("Like count successfully updated");
+          // Haal de spinner weg en laat het hartje zien als de like compleet is
+          spinner.style.display = "none";
+          heartIcon.style.display = "flex";
+        })
+        .catch(function (error) {
+          console.error("Error updating likes count:", error);
+          // Haal de spinner weg en laat het hartje zien als er een error is
+          spinner.style.display = "none";
+          heartIcon.style.display = "flex";
+```
+
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/7e79a7fa-cb30-438f-9c94-ca6a2fbeb347)
+
+# 📅 21-05-2024 | Hotfix like-count bug
+
+Er vond een bug plaats waarbij je bij het uitvinken van de checkbox (de like weghalen) toch een like count +1 had in de API, dit zag je pas na refresh van de pagina.
+
+Ik heb dit opgelost door de client-side JavaScript te laten communiceren met de server-side JavaScript, op de volgende manier:
+
+### Client
+```js
+      // Update de Like count in de Directus API
+      fetch("/like", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ like_id: serviceId, isLike: isLike }),
+      })
+```
+
+### Server
+```js
+    // Geef aan de server door of het een like of unlike is
+    const likeIncrement = isLike ? 1 : -1;
+    service.likes = (service.likes || 0) + likeIncrement;
+```
+
+# 📅 22-05-2024 | Bouwen over ons page
 
 # 📅 XX-05-2024 | Form validation
 
