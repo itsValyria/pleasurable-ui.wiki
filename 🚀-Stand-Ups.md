@@ -29,18 +29,18 @@
 # 📅 22-05-2023 | Stand up 3
 
 ### Wat heb je gedaan?
-**Koen:** Ik ben begonnen met de JavaScript deeltaak, maar ik ben nog niet met de leertaak bezig geweest.
-**Ryan:** Ik ben nu bezig met de placeholder voor images, voor de leertaak ben ik nu daar mee bezig.
+**Koen:** Ik ben begonnen met de JavaScript deeltaak, maar ik ben nog niet met de leertaak bezig geweest. <br>
+**Ryan:** Ik ben nu bezig met de placeholder voor images, voor de leertaak ben ik nu daar mee bezig. <br>
 **Eef:** Ik heb aan de loading state gewerkt, server.js refactored met wat bugfixes, en de contact pagina gemaakt.
 
 ### Wat ga je nog doen?
-**Koen:** Ik ga me best doen om de loading states op knoppen te doen.
-**Ryan:** Voor de deeltaak kijk ik wat ik kan doen zodat het in de leertaak past.
+**Koen:** Ik ga me best doen om de loading states op knoppen te doen. <br>
+**Ryan:** Voor de deeltaak kijk ik wat ik kan doen zodat het in de leertaak past. <br>
 **Eef:** Ik ga de over ons pagina maken, werken aan de deeltaak, en dit hopelijk in de leertaak toepassen.
 
 ### Loop je ergens vast?
-**Koen:** Ja, bij de pull requests, maar dit doen we vrijdag samen.
-**Ryan:** Nee.
+**Koen:** Ja, bij de pull requests, maar dit doen we vrijdag samen. <br>
+**Ryan:** Nee. <br>
 **Eef:** Neee!
 
 # 📅 XX-05-2023 | Stand up X
