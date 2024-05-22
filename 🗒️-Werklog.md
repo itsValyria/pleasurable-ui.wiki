@@ -267,9 +267,116 @@ Ik heb dit opgelost door de client-side JavaScript te laten communiceren met de 
     service.likes = (service.likes || 0) + likeIncrement;
 ```
 
-# 📅 22-05-2024 | Bouwen over ons page
+# 📅 22-05-2024 | Pagination
+
+Vandaag heb ik pagination toegevoegd aan de website, met progressive enhancement. Met client side code zorg ik dat er geen refresh plaatsvindt, door middel van een prevent default. Als je geen JavaScript hebt, is er een server-side fallback. Hiermee zorg ik ervoor dat deze interactie goed progressive enhanced is.
+
+```js
+event.preventDefault(); // Prevent default! WOOP!
+```
+
+### Code (server side)
+
+```js
+// Fetch de data van de API van dh_services met paginering
+const fetchPaginatedData = (page = 1, limit = 6) => {
+  const offset = (page - 1) * limit;
+  return fetchFromApi(`/items/dh_services?limit=${limit}&offset=${offset}`);
+};
+
+// .....
+
+  // GET-route voor de overzichtspagina met pagination
+  app.get("/overzicht", function (request, response) {
+    const page = parseInt(request.query.page) || 1;
+    const limit = 6; // Aantal items per pagina
+
+    fetchPaginatedData(page, limit).then((paginatedData) => {
+      response.render("overzicht", {
+        services: paginatedData,
+        currentPage: page,
+        hasNextPage: paginatedData.length === limit,
+        hasPrevPage: page > 1
+      });
+    });
+  });
+```
+
+### Code (client-side)
+
+```js
+// Selecteer de pagination links
+  const prevPageLink = document.getElementById("prevPage");
+  const nextPageLink = document.getElementById("nextPage");
+
+  // Add event listenener click aan de pagination links
+  prevPageLink.addEventListener("click", handlePaginationClick);
+  nextPageLink.addEventListener("click", handlePaginationClick);
+
+  // Functie voor het handelen van de pagination dinges
+  function handlePaginationClick(event) {
+    event.preventDefault(); // Prevent default! WOOP!
+
+    // Haal de url op van de paginatie link
+    const url = this.href;
+
+    // Haal de inhoud van de gevraagde pagina op
+    fetch(url)
+      .then((response) => response.text())
+      .then((html) => {
+        // Maak een nieuw element aan om de inhoud van de gevraagde pagina te houden
+        const tempElement = document.createElement("div");
+        tempElement.innerHTML = html;
+
+        // Selecteer alleen de inhoud binnen het <ul> element van de nieuwe pagina
+        const newContent = tempElement.querySelector("main > ul").innerHTML;
+
+        // Update de content op de pagina met de gevraagde HTML
+        document.querySelector("main > ul").innerHTML = newContent;
+
+        // Update de pagination links
+        const newPrevPageLink = tempElement.querySelector("#prevPage");
+        const newNextPageLink = tempElement.querySelector("#nextPage");
+
+        // Update de class van de vorige link
+        prevPageLink.classList.toggle(
+          "disabled",
+          newPrevPageLink.classList.contains("disabled")
+        );
+
+        // Update de class van de volgende link
+        nextPageLink.classList.toggle(
+          "disabled",
+          newNextPageLink.classList.contains("disabled")
+        );
+
+        // Update the page number
+        const currentPageElement = tempElement.querySelector(
+          ".overzicht__pagination span"
+        );
+        const currentPage = currentPageElement.textContent;
+        document.querySelector(".overzicht__pagination span").textContent =
+          currentPage;
+
+        // Update de URL
+        history.pushState(null, null, url);
+
+        // Zorg ervoor dat de event listeners opnieuw worden toegevoegd na het vervangen van de inhoud
+        prevPageLink.addEventListener("click", handlePaginationClick);
+        nextPageLink.addEventListener("click", handlePaginationClick);
+      })
+      .catch((error) => console.error("Error fetching page:", error));
+  }
+});
+```
+
+### Resultaat
+
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/de3eb3f3-26cf-4984-9043-f80678710853)
 
 # 📅 XX-05-2024 | Form validation
+
+# 📅 XX-05-2024 | Bouwen over ons page
 
 # 📅 XX-05-2024 | Mobile First
 
