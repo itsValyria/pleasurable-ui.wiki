@@ -386,6 +386,11 @@ Met de code kijkt hij eigenlijk of er initiatieven zijn waarvan de titel overeen
   });
 ```
 
+### Resultaat
+
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/8ce5502e-4f4f-41f6-8574-bf3dc86f6f79)
+
+
 # 📅 XX-05-2024 | No Refresh Search Bar
 
 # 📅 XX-05-2024 | Empty State Search Bar
