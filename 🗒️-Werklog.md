@@ -355,7 +355,7 @@ Vandaag heb ik een search bar toegevoegd aan de overzicht pagina, zodat je op ti
 
 Met de code kijkt hij eigenlijk of er initiatieven zijn waarvan de titel overeenkomt met de input, en zo ja, dan laat hij alleen die zien. Helaas werkt ook de pagination nog niet in combinatie met de zoekresultaten, dat ging mij nog even de pet te boven.
 
-### Code (client-side)
+### Code (server-side)
 
 ```js
   // GET-route voor de overzichtspagina met pagination en search
