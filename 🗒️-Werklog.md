@@ -278,26 +278,30 @@ event.preventDefault(); // Prevent default! WOOP!
 ### Code (server side)
 
 ```js
-// Fetch de data van de API van dh_services met paginering
-const fetchPaginatedData = (page = 1, limit = 6) => {
-  const offset = (page - 1) * limit;
-  return fetchFromApi(`/items/dh_services?limit=${limit}&offset=${offset}`);
-};
-
-// .....
-
-  // GET-route voor de overzichtspagina met pagination
+// GET-route voor de overzichtspagina met pagination en search
   app.get("/overzicht", function (request, response) {
-    const page = parseInt(request.query.page) || 1;
-    const limit = 6; // Aantal items per pagina
+    const page = parseInt(request.query.page) || 1; 
+    const itemsPerPage = 6;
+    const startIndex = (page - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const totalPages = Math.ceil(allAdvertisementsData.length / itemsPerPage);
 
-    fetchPaginatedData(page, limit).then((paginatedData) => {
-      response.render("overzicht", {
-        services: paginatedData,
-        currentPage: page,
-        hasNextPage: paginatedData.length === limit,
-        hasPrevPage: page > 1
-      });
+    // Filter initiatieven op basis van de query, if provided!
+    let servicesOnPage = allAdvertisementsData;
+    const searchQuery = request.query.q;
+    if (searchQuery) {
+      servicesOnPage = allAdvertisementsData.filter(service =>
+        service.title.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    } else {
+      servicesOnPage = allAdvertisementsData.slice(startIndex, endIndex);
+    }
+
+    response.render("overzicht", {
+      services: servicesOnPage,
+      currentPage: page,
+      totalPages: totalPages,
+      searchQuery: searchQuery
     });
   });
 ```
@@ -305,74 +309,86 @@ const fetchPaginatedData = (page = 1, limit = 6) => {
 ### Code (client-side)
 
 ```js
-// Selecteer de pagination links
-  const prevPageLink = document.getElementById("prevPage");
-  const nextPageLink = document.getElementById("nextPage");
-
-  // Add event listenener click aan de pagination links
-  prevPageLink.addEventListener("click", handlePaginationClick);
-  nextPageLink.addEventListener("click", handlePaginationClick);
-
-  // Functie voor het handelen van de pagination dinges
-  function handlePaginationClick(event) {
-    event.preventDefault(); // Prevent default! WOOP!
-
-    // Haal de url op van de paginatie link
-    const url = this.href;
-
-    // Haal de inhoud van de gevraagde pagina op
+  // Functie om een pagina op te halen via Fetch API
+  function fetchPage(url) {
     fetch(url)
-      .then((response) => response.text())
-      .then((html) => {
-        // Maak een nieuw element aan om de inhoud van de gevraagde pagina te houden
-        const tempElement = document.createElement("div");
-        tempElement.innerHTML = html;
+      .then(response => response.text())
+      .then(html => {
+        // Maak een DOM-parser aan
+        const parser = new DOMParser();
+        // Parse de HTML van de nieuwe pagina
+        const newDocument = parser.parseFromString(html, 'text/html');
+        // Selecteer de inhoud van de nieuwe pagina
+        const newContent = newDocument.querySelector('.overzicht__container');
+        // Selecteer de pagination van de nieuwe pagina
+        const newPagination = newDocument.querySelector('.overzicht__pagination');
 
-        // Selecteer alleen de inhoud binnen het <ul> element van de nieuwe pagina
-        const newContent = tempElement.querySelector("main > ul").innerHTML;
+        // Controleer of zowel inhoud als pagination zijn gevonden, anders PROBLEMEN
+        if (newContent && newPagination) {
+          // Selecteer de container van de huidige pagina-inhoud
+          const container = document.querySelector('.overzicht__container');
+          // Vervang de inhoud van de container door de nieuwe inhoud
+          container.innerHTML = newContent.innerHTML;
 
-        // Update de content op de pagina met de gevraagde HTML
-        document.querySelector("main > ul").innerHTML = newContent;
-
-        // Update de pagination links
-        const newPrevPageLink = tempElement.querySelector("#prevPage");
-        const newNextPageLink = tempElement.querySelector("#nextPage");
-
-        // Update de class van de vorige link
-        prevPageLink.classList.toggle(
-          "disabled",
-          newPrevPageLink.classList.contains("disabled")
-        );
-
-        // Update de class van de volgende link
-        nextPageLink.classList.toggle(
-          "disabled",
-          newNextPageLink.classList.contains("disabled")
-        );
-
-        // Update the page number
-        const currentPageElement = tempElement.querySelector(
-          ".overzicht__pagination span"
-        );
-        const currentPage = currentPageElement.textContent;
-        document.querySelector(".overzicht__pagination span").textContent =
-          currentPage;
-
-        // Update de URL
-        history.pushState(null, null, url);
-
-        // Zorg ervoor dat de event listeners opnieuw worden toegevoegd na het vervangen van de inhoud
-        prevPageLink.addEventListener("click", handlePaginationClick);
-        nextPageLink.addEventListener("click", handlePaginationClick);
+          // Selecteer de container van de pagination
+          const paginationContainer = document.querySelector('.overzicht__pagination');
+          // Vervang de inhoud van de pagination door de nieuwe pagination
+          paginationContainer.innerHTML = newPagination.innerHTML;
+        } else {
+          console.error('Oeps! Geen inhoud of paginering gevonden in de respons.');
+        }
       })
-      .catch((error) => console.error("Error fetching page:", error));
+      .catch(error => {
+        console.error('Fout bij het ophalen van de pagina:', error);
+      });
   }
 });
 ```
 
 ### Resultaat
 
-![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/de3eb3f3-26cf-4984-9043-f80678710853)
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/caf64c8f-c840-4031-954e-caf312a828e1)
+
+# 📅 23-05-2024 | Search Bar
+
+Vandaag heb ik een search bar toegevoegd aan de overzicht pagina, zodat je op titel kan zoeken. Het is mij nog niet gelukt om deze zonder refresh te doen (voor progressive enhancement), maar ik ben er wel mee bezig! Ook is er nog geen empty state, dit staat op de planning.
+
+Met de code kijkt hij eigenlijk of er initiatieven zijn waarvan de titel overeenkomt met de input, en zo ja, dan laat hij alleen die zien. Helaas werkt ook de pagination nog niet in combinatie met de zoekresultaten, dat ging mij nog even de pet te boven.
+
+### Code (client-side)
+
+```js
+  // GET-route voor de overzichtspagina met pagination en search
+  app.get("/overzicht", function (request, response) {
+    const page = parseInt(request.query.page) || 1; 
+    const itemsPerPage = 6;
+    const startIndex = (page - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const totalPages = Math.ceil(allAdvertisementsData.length / itemsPerPage);
+
+    // Filter initiatieven op basis van de query, if provided!
+    let servicesOnPage = allAdvertisementsData;
+    const searchQuery = request.query.q;
+    if (searchQuery) {
+      servicesOnPage = allAdvertisementsData.filter(service =>
+        service.title.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    } else {
+      servicesOnPage = allAdvertisementsData.slice(startIndex, endIndex);
+    }
+
+    response.render("overzicht", {
+      services: servicesOnPage,
+      currentPage: page,
+      totalPages: totalPages,
+      searchQuery: searchQuery
+    });
+  });
+```
+
+# 📅 XX-05-2024 | No Refresh Search Bar
+
+# 📅 XX-05-2024 | Empty State Search Bar
 
 # 📅 XX-05-2024 | Form validation
 
