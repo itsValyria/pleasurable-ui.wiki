@@ -19,7 +19,7 @@ De samenwerking gaat goed, we overleggen vaak samen in de teamschat en helpen el
 ### Wat kan er beter?
 We moeten het project board duidelijker verdelen en assignen. Ook gaan we hem beter invullen, want nog niet alles staat er in.
 
-# 📅 17-05-2024 | Sprint Review tweede week
+# 📅 24-05-2024 | Sprint Review tweede week
 
 ### Wat willen jullie opleveren?
 Een complete website voor de Hallen, die alle pagina's heeft die op het UML diagram staan en die zo goed als helemaal werkt, voor zover dit haalbaar is.
