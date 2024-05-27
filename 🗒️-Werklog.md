@@ -471,7 +471,7 @@ Ook heb ik ervoor gezorgd dat de pagination het nu ook doet bij de zoek resultat
 
 Ook heb ik vandaag de over ons pagina gebouwd, hij is niet heel complex maar was wel nodig om het project op te leveren aan de opdrachtgever.
 
-< foto >
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/20f205e6-5aa6-4c0f-8344-a3d53d0eb80a)
 
 # 📅 XX-05-2024 | Integreren
 
