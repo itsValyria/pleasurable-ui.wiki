@@ -408,18 +408,70 @@ Met de code kijkt hij eigenlijk of er initiatieven zijn waarvan de titel overeen
 
 ![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/8ce5502e-4f4f-41f6-8574-bf3dc86f6f79)
 
+# 📅 26-05-2024 | Progressive Enhancement
 
-# 📅 XX-05-2024 | No Refresh Search Bar
+Onderdelen uit mijn leertaak heb ik gebruikt voor de deeltaak [Progressive Enhancement](https://github.com/itsValyria/progressive-enhancement/wiki).
 
-# 📅 XX-05-2024 | Empty State Search Bar
+Zo heb ik volgends de principes van PE pagination gebouwd en is de like interactie ook grotendeels volgens PE. Mocht je meer informatie daarover willen lezen, check dan die wiki hierboven :)
 
-# 📅 XX-05-2024 | Form validation
+# 📅 27-05-2024 | Empty State Search Bar
 
-# 📅 XX-05-2024 | Bouwen over ons page
+Vandaag heb ik gewerkt aan een empty state voor de search bar! Ik heb dit gedaan door de volgende regel toe te voegen aan de search route:
 
-# 📅 XX-05-2024 | Mobile First
+```js
+    const noResultsMessage = filteredServices.length === 0 ? 'Geen resultaten gevonden.' : null;
+```
 
-# 📅 XX-05-2024 | Progressive Enhancement
+Dit betekent eigenlijk van, als er geen gefilterde services zijn, dan komt dus dit message, en dat communiceert dan weer door met de EJS. Als er geen resultaat is, dan laat hij de div zien. Anders de normale content.
+
+```ejs
+  <% if (noResultsMessage) { %>
+  <div class="no-results">
+    <p>Oeps, geen resultaat gevonden!</p>
+    <img src="/assets/notfound.svg" alt="No Results Found" class="no-results__image" />
+  </div>
+  <% } else { %>
+    <!-- .... Content -->
+  <% } %>
+```
+
+# 📅 27-05-2024 | Pagination voor de search results
+
+Ook heb ik ervoor gezorgd dat de pagination het nu ook doet bij de zoek resultaten, zodat als je meer dan 6 resulaten hebt, ze alsnog niet allemaal onder elkaar geplaatst worden. Dit heb ik gedaan door dezelfde code van de overzicht route ook toe te voegen aan de search route.
+
+```js
+// POST-route voor zoeken services
+  app.post('/search', function (request, response) {
+    const searchQuery = request.body.searchQuery.toLowerCase();
+    const filteredServices = allAdvertisementsData.filter((service) =>
+      service.title.toLowerCase().includes(searchQuery)
+    );
+
+    // Pagination dinges logic woop
+    const page = parseInt(request.query.page) || 1;
+    const itemsPerPage = 6;
+    const startIndex = (page - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const totalPages = Math.ceil(filteredServices.length / itemsPerPage);
+    const servicesOnPage = filteredServices.slice(startIndex, endIndex);
+
+    const noResultsMessage = filteredServices.length === 0 ? 'Geen resultaten gevonden.' : null;
+
+    response.render('overzicht', {
+      services: servicesOnPage,
+      currentPage: page,
+      totalPages: totalPages,
+      searchQuery: searchQuery,
+      noResultsMessage: noResultsMessage
+    });
+  });
+```
+
+# 📅 27-05-2024 | Bouwen over ons page
+
+Ook heb ik vandaag de over ons pagina gebouwd, hij is niet heel complex maar was wel nodig om het project op te leveren aan de opdrachtgever.
+
+< foto >
 
 # 📅 XX-05-2024 | Integreren
 
