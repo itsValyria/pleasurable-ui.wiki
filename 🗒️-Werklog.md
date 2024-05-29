@@ -435,6 +435,10 @@ Dit betekent eigenlijk van, als er geen gefilterde services zijn, dan komt dus d
   <% } %>
 ```
 
+### Resultaat
+
+![image](https://github.com/itsValyria/pleasurable-ui/assets/76444716/726c4632-5cb2-4fd4-ac01-9e2dd478fdac)
+
 # 📅 27-05-2024 | Pagination voor de search results
 
 Ook heb ik ervoor gezorgd dat de pagination het nu ook doet bij de zoek resultaten, zodat als je meer dan 6 resulaten hebt, ze alsnog niet allemaal onder elkaar geplaatst worden. Dit heb ik gedaan door dezelfde code van de overzicht route ook toe te voegen aan de search route.
