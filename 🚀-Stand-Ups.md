@@ -43,26 +43,36 @@
 **Ryan:** Nee. <br>
 **Eef:** Neee!
 
+# 📅 XX-05-2023 | Stand up 4
+
+### Wat heb je gedaan?
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** 
+
+### Wat ga je nog doen?
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** 
+
+### Loop je ergens vast?
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** 
+
 # 📅 XX-05-2023 | Stand up X
 
 ### Wat heb je gedaan?
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** 
 
 ### Wat ga je nog doen?
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** 
 
 ### Loop je ergens vast?
-
-# 📅 XX-05-2023 | Stand up X
-
-### Wat heb je gedaan?
-
-### Wat ga je nog doen?
-
-### Loop je ergens vast?
-
-# 📅 XX-05-2023 | Stand up X
-
-### Wat heb je gedaan?
-
-### Wat ga je nog doen?
-
-### Loop je ergens vast?
+**Koen:**  <br>
+**Ryan:**  <br>
+**Eef:** 
