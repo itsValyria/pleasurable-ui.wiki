@@ -43,7 +43,7 @@
 **Ryan:** Nee. <br>
 **Eef:** Neee!
 
-# 📅 XX-05-2023 | Stand up 4
+# 📅 29-05-2023 | Stand up 4
 
 ### Wat heb je gedaan?
 **Koen:**  <br>
