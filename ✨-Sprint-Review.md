@@ -41,3 +41,12 @@ Koen zegt, meer dedication tonen aan mezelf 😆 ik (eef) vind op zich dat het h
 
 # 📅 30-05-2024 | Sprint Review met de Hallen
 
+Vandaag hebben we ons werk gepresenteerd aan de Hallen. Ik had zelf het meest gewerkt aan de over ons pagina, de contact pagina, de paginatie en een klein beetje aan de search bar samen met Ryan.
+
+Sophie zei eigenlijk dat ik mezelf al alle feedback had gegeven die zij ook had bij mij, dit had ik namelijk meegenomen in de presentatie. Het ging om de volgende punten:
+
+* Op laptop/desktop een horizontale lay-out voor de contact pagina\
+* Overzicht pagina space-between effect fixen, er gaat iets fout met het grid bij bijvoorbeeld 2 resultaten waardoor er een lege plek in het midden is.
+* Misschien wat meer hover states hier en daar door de site heen, voor die laatste finishing touch
+
+We hebben afgesloten met het feit dat er helaas niet direct iets gedaan gaat worden met ons project, omdat het om andere reden on hold is komen te staan bij de Hallen. Toch hebben we allemaal Sophie bedankt voor dit project omdat we er wel van geleerd hebben.
